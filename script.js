@@ -20,13 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
     '.hero-content p',
     '.hero-btns',
     '.hero-visual',
-    '.about-text',
-    '.about-portrait',
+    '.topics-list li',
+    '.description-cols',
     '.tcc-header',
     '.tcc-card',
     '.journey-item',
     '.section-title',
-    '.path-step',
+    '.section-title-left',
+    '.organic-portrait',
+    '.timeline-step',
   ];
 
   animElements.forEach((selector) => {
@@ -44,7 +46,56 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.journey-item').forEach((item, index) => {
     item.style.transitionDelay = `${index * 0.1}s`;
   });
-});
+
+    // Header sticky logic
+    const header = document.querySelector('header');
+  
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      
+      // Add/remove scrolled class for glassmorphism effect after 10px
+      if (scrollTop > 10) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Parallax effect for Hero Brain
+    const brainBg = document.querySelector('.hero-brain-bg');
+    if (brainBg) {
+      window.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+        
+        // Calculate offset (very subtle movement)
+        const moveX = (window.innerWidth / 2 - mouseX) / 45;
+        const moveY = (window.innerHeight / 2 - mouseY) / 45;
+        
+        // Apply transform while maintaining the CSS translateY(-50%)
+        brainBg.style.transform = `translateY(-50%) translate(${moveX}px, ${moveY}px)`;
+      });
+    }
+
+    // Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+
+      // Close menu when clicking a link
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menuToggle.classList.remove('active');
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+  });
 
 // CSS for the hidden and reveal states (added via JS injection or manually in style.css)
 const style = document.createElement('style');
@@ -68,11 +119,6 @@ style.textContent = `
     
     .hero-visual.reveal {
         transform: scale(1);
-    }
-    
-    .about-text.reveal .indicator {
-        width: 60px;
-        transition: width 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
     }
 `;
 document.head.appendChild(style);
